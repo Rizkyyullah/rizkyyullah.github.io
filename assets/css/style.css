@@ -980,9 +980,6 @@
   .text-white {
     color: var(--color-white);
   }
-  .lowercase {
-    text-transform: lowercase;
-  }
   .uppercase {
     text-transform: uppercase;
   }
@@ -1307,9 +1304,6 @@
     }
     .lg\:text-\[3\.1rem\] {
       font-size: 3.1rem;
-    }
-    .lg\:text-\[3\.25rem\] {
-      font-size: 3.25rem;
     }
   }
   .dark\:block:where(.dark, .dark *) {
