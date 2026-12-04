@@ -1,0 +1,24 @@
+{
+  "name": "rizkyyullah.github.io",
+  "version": "1.0.0",
+  "description": "Website portofolio pribadi milik Muhamad Ali Rizkyyullah Ibnu Asy'ad (Rizkyyullah) yang berfokus pada pengembangan backend menggunakan Go dan Python",
+  "main": "./assets/js/script.js",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/style.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rizkyyullah/rizkyyullah.github.io.git"
+  },
+  "keywords": [],
+  "author": "Muhamad Ali Rizkyyullah Ibnu Asy'ad",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Rizkyyullah/rizkyyullah.github.io/issues"
+  },
+  "homepage": "https://github.com/Rizkyyullah/rizkyyullah.github.io#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

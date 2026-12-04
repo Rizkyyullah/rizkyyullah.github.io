@@ -1,19 +1,642 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizkyyullah — Backend Developer (Go & Python)</title>
+  <meta name="description" content="Muhamad Ali Rizkyyullah Ibnu Asy'ad is a backend developer specializing in Go and Python, focused on building reliable, maintainable, and scalable backend systems." />
+  <meta name="author" content="Muhamad Ali Rizkyyullah Ibnu Asy'ad" />
 
-  <!-- My Style -->
-  <link rel="stylesheet" href="assets/style/style.css">
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rizkyyullah — Backend Developer (Go & Python)" />
+  <meta property="og:description" content="Engineering-driven portfolio showcasing backend systems, REST APIs, database architecture, and technical case studies in Go and Python." />
+  <meta property="og:locale" content="en_US" />
 
-  <!-- Google Fonts - Noto Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0A'/%3E%3Cpath d='M9 22V10h7.5c2.5 0 4 1.3 4 3.5 0 1.7-.9 2.9-2.5 3.3L21 22h-3l-2.6-4.8H11.8V22H9zm2.8-7h4.3c1.1 0 1.7-.5 1.7-1.4s-.6-1.4-1.7-1.4h-4.3V15z' fill='%23F5F5F5'/%3E%3Ccircle cx='24' cy='20.5' r='2' fill='%23A3E635'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhamad Ali Rizkyyullah Ibnu Asy'ad",
+    "alternateName": "Rizkyyullah",
+    "jobTitle": "Backend Developer",
+    "description": "Backend Developer specializing in Go and Python, focused on building reliable, maintainable, and scalable backend systems.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "ID"
+    },
+    "knowsAbout": ["Go", "Python", "PostgreSQL", "Redis", "REST API", "Backend Architecture", "Docker", "Linux"]
+  }
+  </script>
+
+  <!-- Early Theme Initialization -->
+  <script>
+    (function () {
+      try {
+        const storedTheme = localStorage.getItem('rizkyyullah-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (storedTheme === 'dark' || prefersDark || !storedTheme) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
-<body>
-  <h1>Test</h1>
+
+<body class="bg-canvas text-ink-primary font-sans antialiased selection:bg-accent-bright selection:text-[#0A0A0A] overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-accent-bright focus:text-[#0A0A0A] focus:font-medium focus:outline-none">
+    Skip to main content
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION HEADER                                              -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-line bg-canvas/95 backdrop-blur-sm transition-colors">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand / Logo -->
+        <a href="#home" data-route="home" class="group inline-flex items-center gap-1.5 text-base font-semibold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright rounded-md px-1 py-1">
+          <span>Rizkyyullah</span><span class="text-accent font-bold">.</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-mono font-normal px-2 py-0.5 rounded border border-line bg-surface text-ink-secondary">
+            backend.dev
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-ink-secondary">
+          <a href="#home" data-nav="home" class="nav-link px-3 py-2 rounded-md hover:text-ink-primary transition-colors">Home</a>
+          <a href="#projects" data-nav="projects" class="nav-link px-3 py-2 rounded-md hover:text-ink-primary transition-colors">Projects</a>
+          <a href="#about" data-nav="about" class="nav-link px-3 py-2 rounded-md hover:text-ink-primary transition-colors">About</a>
+          <a href="#contact" data-nav="contact" class="nav-link px-3 py-2 rounded-md hover:text-ink-primary transition-colors">Contact</a>
+        </nav>
+
+        <!-- Utility Controls -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Switch Light / Dark mode"
+            class="icon-btn hover:border-ink-secondary/40"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden icon-btn"
+          >
+            <svg id="icon-menu-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-surface">
+      <nav aria-label="Mobile Navigation" class="px-4 py-3 space-y-1 text-sm font-medium text-ink-secondary">
+        <a href="#home" data-nav="home" class="mobile-nav-link">Home</a>
+        <a href="#projects" data-nav="projects" class="mobile-nav-link">Projects Archive</a>
+        <a href="#about" data-nav="about" class="mobile-nav-link">About &amp; Experience</a>
+        <a href="#contact" data-nav="contact" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main id="main-content" class="flex-1 w-full">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOMEPAGE                                                    -->
+    <!-- =================================================================== -->
+    <div id="view-home" class="view-section">
+
+      <!-- HERO SECTION -->
+      <section id="home" class="border-b border-line dark:border-line-dark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+            <div class="lg:col-span-4 order-1 lg:order-2 flex justify-start lg:justify-end">
+              <figure class="w-44 sm:w-56 lg:w-full max-w-[290px] p-2.5 rounded-2xl border border-line dark:border-line-dark bg-surface dark:bg-surface-dark">
+                <div class="relative aspect-square w-full overflow-hidden rounded-xl border border-line dark:border-line-dark bg-elevated dark:bg-elevated-dark">
+                  <!-- Ganti src dengan foto asli Anda di /images/profile.webp -->
+                  <img
+                    src="./assets/img/profile.jpg"
+                    alt="Foto profil Muhamad Ali Rizkyyullah Ibnu Asy'ad — Backend Developer"
+                    width="480"
+                    height="480"
+                    loading="eager"
+                    decoding="async"
+                    onerror="this.onerror=null; this.src='https://placehold.co/480x480/171717/A3E635?text=Rizkyyullah';"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <figcaption class="mt-2.5 px-1 flex items-center justify-between text-[11px] font-mono text-ink-secondary dark:text-ink-secondary-dark">
+                  <span class="truncate text-ink-primary dark:text-ink-primary-dark font-medium">Rizkyyullah</span>
+                  <span class="inline-flex items-center gap-1.5 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent-bright" aria-hidden="true"></span>
+                    <span>ID &middot; UTC+7</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Left Column: Positioning, Headline & CTAs -->
+            <div class="lg:col-span-8 order-2 lg:order-1">
+              <!-- Status / Positioning Pill -->
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 mb-7 rounded-full border border-line dark:border-line-dark bg-surface dark:bg-surface-dark text-xs font-mono text-ink-secondary dark:text-ink-secondary-dark">
+                <span class="w-2 h-2 rounded-full bg-accent-bright" aria-hidden="true"></span>
+                <span>Available for backend engineering roles &amp; technical collaboration</span>
+              </div>
+
+              <!-- Primary Engineering Headline -->
+              <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-bold tracking-tight leading-[1.12] text-ink-primary dark:text-ink-primary-dark">
+                Building reliable backend systems with <span class="text-accent dark:text-accent-bright">Go</span> and <span class="text-accent dark:text-accent-bright">Python</span>.
+              </h1>
+
+              <!-- Supporting Text -->
+              <p class="mt-6 text-base sm:text-lg leading-relaxed text-ink-secondary dark:text-ink-secondary-dark max-w-2xl">
+                I'm <strong class="font-medium text-ink-primary dark:text-ink-primary-dark">Rizkyyullah</strong>, a backend developer focused on designing and building maintainable APIs, database-driven applications, and reliable software systems with an emphasis on clean architecture, security, and maintainability.
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href="#selected-case-studies"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-ink-primary dark:bg-accent-bright text-white dark:text-canvas-dark text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-canvas-dark"
+                >
+                  <span>Explore Projects</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+
+                <button
+                  type="button"
+                  id="btn-open-resume"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-line dark:border-line-dark bg-surface dark:bg-surface-dark text-ink-primary dark:text-ink-primary-dark text-sm font-medium hover:bg-elevated dark:hover:bg-elevated-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+                >
+                  <svg class="w-4 h-4 text-ink-secondary dark:text-ink-secondary-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span>Download Resume</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Minimalist Profile Photo Card -->
+            
+
+          </div>
+
+          <!-- Metadata Strip -->
+          <div class="mt-12 pt-8 border-t border-line dark:border-line-dark grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+            <div class="flex items-center gap-2.5 text-ink-secondary dark:text-ink-secondary-dark">
+              <span class="text-accent dark:text-accent-bright">01/</span>
+              <span>Based in Indonesia</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-ink-secondary dark:text-ink-secondary-dark">
+              <span class="text-accent dark:text-accent-bright">02/</span>
+              <span>Backend Development</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-ink-secondary dark:text-ink-secondary-dark">
+              <span class="text-accent dark:text-accent-bright">03/</span>
+              <span>Go &middot; Python &middot; PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED CASE STUDIES -->
+      <section id="selected-case-studies" class="border-b border-line">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+                01 &mdash; Selected Case Studies
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Engineering Work &amp; Architecture
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-ink-secondary max-w-xl">
+                Documented backend projects detailing problem statements, architectural decisions, database modeling, and honest trade-offs.
+              </p>
+            </div>
+            <a
+              href="#projects"
+              data-route="projects"
+              class="inline-flex items-center gap-1.5 text-sm font-mono hover:text-accent transition-colors shrink-0 py-2"
+            >
+              <span>View all projects</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+
+          <div id="featured-projects-grid" class="grid grid-cols-1 gap-6">
+            <!-- Populated dynamically by renderFeaturedProjects() -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGINEERING STACK -->
+      <section id="stack" class="border-b border-line bg-surface/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div class="mb-10">
+            <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+              02 &mdash; Engineering Stack
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Capabilities &amp; Tooling
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-ink-secondary max-w-2xl">
+              Grouped by backend engineering domain rather than arbitrary proficiency scores. Focused on tools I actively use and can reason about in production design.
+            </p>
+          </div>
+
+          <div id="engineering-stack-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Populated dynamically by renderEngineeringStack() -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT & EXPERIENCE -->
+      <section id="about" class="border-b border-line">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div class="mb-10">
+            <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+              03 &mdash; About &amp; Experience
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Engineering Approach &amp; Background
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Narrative & Principles -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ink-secondary">
+                <p>
+                  I'm <span class="text-ink-primary font-medium">Muhamad Ali Rizkyyullah Ibnu Asy'ad</span>, a backend developer interested in building software systems that are reliable, maintainable, and practical.
+                </p>
+                <p>
+                  My engineering interests include API design, relational database architecture, clean modular boundaries, security fundamentals, and software quality. I prefer explicit, readable code and well-understood architectures over premature complexity.
+                </p>
+              </div>
+
+              <div class="card-box p-5">
+                <h3 class="font-mono text-xs uppercase tracking-wider mb-3.5">
+                  Core Engineering Principles
+                </h3>
+                <ul class="space-y-2.5 text-sm text-ink-secondary">
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono text-accent mt-0.5">&rarr;</span>
+                    <span>Simplicity and clear domain boundaries over unnecessary distributed complexity.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono text-accent mt-0.5">&rarr;</span>
+                    <span>Explicit database schemas, transactional integrity, and predictable API contracts.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono text-accent mt-0.5">&rarr;</span>
+                    <span>Automated verification, reproducible builds, and honest technical documentation.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Experience & Education Timeline -->
+            <div class="lg:col-span-7">
+              <div id="experience-timeline" class="space-y-6">
+                <!-- Populated dynamically by renderExperience() -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+            <!-- Contact Info Column -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+                  04 &mdash; Contact
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                  Have a project in mind?
+                </h2>
+                <p class="mt-3 text-sm sm:text-base leading-relaxed text-ink-secondary">
+                  Let's discuss how I can help build your next software solution, backend API, or database-driven application. Open to full-time backend roles, technical discussions, and freelance collaborations.
+                </p>
+              </div>
+
+              <!-- Direct Channels -->
+              <div class="space-y-3">
+                <div class="card-box flex items-center justify-between gap-3 p-3.5">
+                  <div class="min-w-0">
+                    <p class="font-mono text-[11px] uppercase text-ink-secondary">Email</p>
+                    <a href="mailto:rizkyyullah.dev@gmail.com" class="block text-sm font-medium truncate hover:text-accent transition-colors">
+                      rizkyyullah.dev@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-copy-email"
+                    data-copy="rizkyyullah.dev@gmail.com"
+                    class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line bg-elevated text-xs font-mono hover:border-accent-bright transition-colors"
+                    aria-label="Copy email address"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+
+                <div class="">
+                  <a
+                    href="https://github.com/rizkyyullah"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-box flex items-center justify-between p-3.5 hover:border-ink-secondary/50 transition-colors group"
+                  >
+                    <div>
+                      <p class="font-mono text-[11px] uppercase text-ink-secondary">GitHub</p>
+                      <p class="text-sm font-medium group-hover:text-accent transition-colors">@rizkyyullah</p>
+                    </div>
+                    <svg class="w-4 h-4 text-ink-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form Column -->
+            <div class="lg:col-span-7">
+              <form id="contact-form" novalidate class="card-box p-6 sm:p-7 space-y-5">
+                <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-name" class="form-label">Name <span class="text-red-500">*</span></label>
+                    <input id="contact-name" name="name" type="text" required maxlength="80" autocomplete="off" placeholder="Your full name" class="form-input" />
+                    <p id="error-name" class="mt-1.5 text-xs text-red-500 hidden" role="alert"></p>
+                  </div>
+
+                  <div>
+                    <label for="contact-email" class="form-label">Email <span class="text-red-500">*</span></label>
+                    <input id="contact-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@mail.com" class="form-input" />
+                    <p id="error-email" class="mt-1.5 text-xs text-red-500 hidden" role="alert"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-subject" class="form-label">Subject <span class="text-red-500">*</span></label>
+                  <input id="contact-subject" name="subject" type="text" required maxlength="120" autocomplete="off" placeholder="Collaboration Opportunity / To know each other" class="form-input" />
+                  <p id="error-subject" class="mt-1.5 text-xs text-red-500 hidden" role="alert"></p>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="contact-message" class="form-label !mb-0">Message <span class="text-red-500">*</span></label>
+                    <span id="message-char-count" class="text-[11px] font-mono text-ink-secondary">0 / 1500</span>
+                  </div>
+                  <textarea id="contact-message" name="message" rows="4" required maxlength="1500" autocomplete="off" placeholder="Tell me about the system requirements, team, or timeline..." class="form-input resize-y"></textarea>
+                  <p id="error-message" class="mt-1.5 text-xs text-red-500 hidden" role="alert"></p>
+                </div>
+
+                <div id="form-status" class="hidden p-3.5 rounded-lg text-sm border" role="status" aria-live="polite"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                  <button id="btn-submit-contact" type="submit" class="btn-primary">
+                    <span id="submit-btn-text">Send Message</span>
+                    <svg id="submit-spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: PROJECTS ARCHIVE PAGE                                       -->
+    <!-- =================================================================== -->
+    <div id="view-projects" class="view-section hidden">
+      <section class="border-b border-line">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="flex items-center gap-2 text-xs font-mono text-ink-secondary mb-6">
+            <a href="#home" data-route="home" class="hover:text-ink-primary transition-colors">Home</a>
+            <span>/</span>
+            <span class="text-ink-primary">Projects</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+            Engineering Case Studies &amp; Projects
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-ink-secondary max-w-2xl">
+            Filter backend systems, APIs, and engineering tools by domain category, primary technology, or keyword. Every case study documents actual architecture, database design, and trade-offs.
+          </p>
+
+          <!-- Search & Filter Controls -->
+          <div class="card-box mt-8 p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-5 relative">
+                <label for="project-search" class="sr-only">Search projects</label>
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-secondary pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input id="project-search" type="search" placeholder="Search by title, architecture, or problem..." class="form-input pl-10" />
+              </div>
+
+              <div class="md:col-span-4">
+                <label for="filter-category" class="sr-only">Filter by category</label>
+                <select id="filter-category" class="form-input">
+                  <option value="all">All Categories</option>
+                  <option value="Backend API">Backend API</option>
+                  <option value="Web Application">Web Application</option>
+                  <option value="Developer Tools">Developer Tools</option>
+                  <option value="System Design">System Design</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="filter-tech" class="sr-only">Filter by technology</label>
+                <select id="filter-tech" class="form-input">
+                  <option value="all">All Technologies</option>
+                  <option value="Go">Go</option>
+                  <option value="Python">Python</option>
+                  <option value="PostgreSQL">PostgreSQL</option>
+                  <option value="Redis">Redis</option>
+                  <option value="Docker">Docker</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line text-xs font-mono text-ink-secondary">
+              <span id="projects-count-label">Showing 0 projects</span>
+              <button type="button" id="btn-reset-filters" class="hidden text-accent hover:underline">
+                Reset filters
+              </button>
+            </div>
+          </div>
+
+          <div id="all-projects-grid" class="mt-8 grid grid-cols-1 gap-6">
+            <!-- Populated dynamically by renderAllProjects() -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: PROJECT DETAIL CASE STUDY PAGE                              -->
+    <!-- =================================================================== -->
+    <div id="view-project-detail" class="view-section hidden">
+      <article id="case-study-container" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <!-- Populated dynamically by renderCaseStudy(slug) -->
+      </article>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-line bg-surface">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <p class="text-sm font-semibold">Muhamad Ali Rizkyyullah Ibnu Asy'ad</p>
+          <p class="mt-1 text-xs font-mono text-ink-secondary">
+            Backend Developer &middot; Go &amp; Python
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-ink-secondary">
+          <a href="#home" data-route="home" class="hover:text-ink-primary transition-colors">Home</a>
+          <a href="#projects" data-route="projects" class="hover:text-ink-primary transition-colors">Projects</a>
+          <a href="https://github.com/rizkyyullah" target="_blank" rel="noopener noreferrer" class="hover:text-ink-primary transition-colors">GitHub</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-ink-secondary">
+        <p>&copy; <span id="current-year">2026</span> Rizkyyullah. Built with Semantic HTML, Tailwind CSS, and Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- RESUME PREVIEW MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="card-box w-full max-w-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-line bg-elevated/60">
+        <h2 id="resume-modal-title" class="text-sm font-mono font-semibold">
+          resume.pdf &mdash; Engineering Summary
+        </h2>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-print-resume" class="btn-primary px-3 py-1.5 text-xs">
+            Print / Save PDF
+          </button>
+          <button type="button" id="btn-close-resume" aria-label="Close resume modal" class="p-1.5 rounded-lg border border-line text-ink-secondary hover:text-ink-primary">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto text-sm text-ink-secondary">
+        <div class="border-b border-line pb-4">
+          <h3 class="text-xl font-bold text-ink-primary">Muhamad Ali Rizkyyullah Ibnu Asy'ad</h3>
+          <p class="text-accent font-mono text-xs mt-1">Backend Developer &mdash; Go &amp; Python &middot; Indonesia</p>
+          <p class="mt-2 leading-relaxed">
+            Backend Developer specializing in Go and Python, focused on building reliable, maintainable, and scalable backend systems with clean architecture, relational database design, and API development.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider mb-2">Technical Capabilities</h4>
+          <ul class="space-y-1.5">
+            <li><strong class="text-ink-primary">Languages:</strong> Go, Python, JavaScript, SQL</li>
+            <li><strong class="text-ink-primary">Backend:</strong> REST APIs, Fiber, Gin, FastAPI, AuthN/AuthZ (JWT, Argon2id, RBAC), Middleware, Background Processing</li>
+            <li><strong class="text-ink-primary">Databases:</strong> PostgreSQL (pgx, sqlc), MySQL, Redis</li>
+            <li><strong class="text-ink-primary">Infrastructure:</strong> Docker, Linux, Git, GitHub Actions, OpenAPI</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider mb-2">Selected Backend Projects</h4>
+          <ul class="space-y-2.5">
+            <li>
+              <strong class="text-ink-primary">Inkspire CMS</strong> <span class="font-mono text-xs">(Go, Fiber v3, PostgreSQL, sqlc, Redis)</span> &mdash; API-first headless CMS built with Modular Monolith architecture, explicit SQL code generation, and RBAC workflow design.
+            </li>
+            <li>
+              <strong class="text-ink-primary">Enigma Laundry</strong> <span class="font-mono text-xs">(Go, Gin, PostgreSQL)</span> &mdash; Layered backend REST API for managing laundry customers, services, and transactional orders with strict separation of handler, service, and repository layers.
+            </li>
+            <li>
+              <strong class="text-ink-primary">EventBridge Worker</strong> <span class="font-mono text-xs">(Python, FastAPI, PostgreSQL, Redis)</span> &mdash; Asynchronous webhook ingestion and retry processing service using idempotency keys and exponential backoff queues.
+            </li>
+          </ul>
+        </div>
+
+        <p class="text-xs font-mono pt-3 border-t border-line">
+          Note: Replace this modal trigger with a direct link to <code class="text-ink-primary">/documents/resume.pdf</code> upon production deployment.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2" aria-live="polite"></div>
+
+  <script src="assets/js/script.js"></script>
 </body>
 </html>
