@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #FAFAFA;
+  --surface: #FFFFFF;
+  --elevated: #F4F4F5;
+  --ink-primary: #09090B;
+  --ink-secondary: #52525B;
+  --line: #E4E4E7;
+  --accent: #4D7C0F;
+  --accent-bright: #A3E635;
+  --btn-primary-bg: #09090B;
+  --btn-primary-text: #FFFFFF;
+}
+
+.dark {
+  --canvas: #0A0A0A;
+  --surface: #111111;
+  --elevated: #171717;
+  --ink-primary: #F5F5F5;
+  --ink-secondary: #A1A1AA;
+  --line: #27272A;
+  --accent: #A3E635;
+  --accent-bright: #A3E635;
+  --btn-primary-bg: #A3E635;
+  --btn-primary-text: #0A0A0A;
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-btn-bg: var(--btn-primary-bg);
+  --color-btn-text: var(--btn-primary-text);
+}
+
+@layer components {
+  .mobile-nav-link {
+    @apply block px-3 py-3 rounded-lg hover:bg-elevated hover:text-ink-primary
+  }
+  
+  .card-box {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .form-label {
+    @apply block text-xs font-mono uppercase tracking-wider text-ink-secondary mb-2;
+  }
+
+  .form-input {
+    @apply w-full px-3.5 py-2.5 rounded-lg border border-line bg-canvas text-sm text-ink-primary placeholder:text-ink-secondary/60 focus:outline-none focus:border-accent-bright focus:ring-1 focus:ring-accent-bright transition-colors;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-btn-bg text-btn-text text-sm font-semibold hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-line bg-surface text-ink-primary text-sm font-medium hover:bg-elevated transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright;
+  }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright;
+  }
+}
